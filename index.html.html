@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עו"סים למידה בכיף</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0efe9; --border: #e0ddd5;
+    --accent: #2d6a4f; --accent-light: #d8f3dc; --accent2: #52b788; --accent3: #b7e4c7;
+    --text: #1a1a1a; --muted: #888880; --danger: #e05260; --warm: #f4a261;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Assistant', sans-serif; min-height: 100vh; direction: rtl; }
+
+  /* HEADER */
+  header { padding: 1.4rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--border); position: sticky; top: 0; background: rgba(245,244,240,0.96); backdrop-filter: blur(12px); z-index: 100; }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
+  .logo span { color: var(--warm); }
+  .search-wrap { flex: 1; max-width: 400px; margin: 0 1.5rem; position: relative; }
+  .search-wrap input { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.65rem 1rem 0.65rem 2.8rem; color: var(--text); font-family: 'Assistant', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; direction: rtl; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,106,79,0.12); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1rem; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--accent) 0%, #40916c 100%); padding: 2.2rem 3rem; color: white; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .hero-text h1 { font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 900; margin-bottom: 0.3rem; }
+  .hero-text p { opacity: 0.85; font-size: 0.95rem; }
+  .hero-emoji { font-size: 3.5rem; opacity: 0.9; }
+
+  /* MAIN */
+  main { padding: 2rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .stats { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .stat-pill { background: var(--surface); border: 1.5px solid var(--border); border-radius: 100px; padding: 0.45rem 1.1rem; font-size: 0.83rem; color: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .stat-pill strong { color: var(--accent); font-weight: 700; }
+
+  /* GRID */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.3rem; }
+  .course-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.35s both; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .progress-bar-wrap { height: 4px; background: var(--surface2); }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width 0.4s; }
+
+  .course-header { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.4rem 1rem; cursor: pointer; user-select: none; }
+  .course-left { display: flex; align-items: center; gap: 0.85rem; }
+  .course-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .course-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  .course-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .chevron { color: var(--muted); font-size: 0.85rem; transition: transform 0.25s; flex-shrink: 0; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* TOPICS */
+  .topics-wrap { padding: 0 1.4rem 0; display: none; }
+  .topics-wrap.open { display: block; }
+  .topic-item { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 0.6rem; transition: border-color 0.2s; }
+  .topic-item:hover { border-color: var(--accent2); }
+  .topic-row { display: flex; align-items: center; padding: 0.7rem 1rem; gap: 0.7rem; }
+  .topic-name { font-size: 0.9rem; font-weight: 500; flex: 1; }
+
+  /* EXAM DATE — read only */
+  .exam-date-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem; border-top: 1.5px solid var(--border); font-size: 0.8rem; color: var(--muted); background: var(--surface2); }
+  .exam-date-val { color: var(--accent); font-weight: 700; }
+
+  /* LINKS BAR */
+  .links-bar { display: flex; gap: 0.55rem; padding: 0.9rem 1.4rem; border-top: 1.5px solid var(--border); flex-wrap: wrap; background: var(--surface); }
+  .link-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; font-family: 'Assistant', sans-serif; text-decoration: none; border: 1.5px solid; transition: opacity 0.15s, transform 0.15s; white-space: nowrap; cursor: pointer; }
+  .link-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+  .link-btn.syllabus  { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .link-btn.summary   { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .link-btn.notebook  { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .link-btn.past      { background: #fdf4ff; color: #7e22ce; border-color: #e9d5ff; }
+  .link-btn.empty     { opacity: 0.35; cursor: default; pointer-events: none; }
+
+  /* MISC */
+  .highlight { background: rgba(45,106,79,0.15); border-radius: 3px; padding: 0 2px; color: var(--accent); font-weight: 600; }
+  .empty-state { grid-column: 1/-1; text-align: center; padding: 5rem 2rem; color: var(--muted); }
+  .empty-state .big { font-size: 3.5rem; margin-bottom: 1rem; }
+  .no-results { display: none; grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    header { padding: 1rem 1.2rem; flex-wrap: wrap; gap: 0.8rem; }
+    main { padding: 1.5rem 1.2rem; }
+    .hero { padding: 1.8rem 1.2rem; }
+    .search-wrap { max-width: 100%; margin: 0; order: 3; flex-basis: 100%; }
+    .logo { font-size: 1.1rem; }
+    .hero-emoji { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">עו"סים <span>למידה בכיף</span> 🌿</div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="חפש קורס או נושא..." oninput="handleSearch()">
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>הסיכומים שלנו, מסודרים 📋</h1>
+    <p>כל הקורסים, כל הנושאים, כל הקישורים — במקום אחד</p>
+  </div>
+  <div class="hero-emoji">🎓</div>
+</div>
+
+<main>
+  <div class="stats" id="statsBar"></div>
+  <div class="courses-grid" id="coursesGrid">
+    <div class="empty-state" id="emptyState">
+      <div class="big">📚</div>
+      <p>הסיכומים בדרך...</p>
+    </div>
+    <div class="no-results" id="noResults">לא נמצאו תוצאות 🤷</div>
+  </div>
+</main>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+// כדי לערוך: שנה את המערך הזה ישירות בקוד
+const COURSES = [
+  {
+    name: 'תיאוריות אישיות: מושגי יסוד',
+    emoji: '🧠', color: '#b5838d', examDate: '2026-07-05',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1CHx4E8bC01ZpT9M_xRpTDcNRHB4bhFyTB4BckxS0OXA/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/71907a65-579c-4773-91be-72177b2c7fc2', past: '' }
+  },
+  {
+    name: 'ארגון וניהול של שרותי רווחה',
+    emoji: '🏛️', color: '#457b9d', examDate: '2026-07-08',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/15zOrMBzQwwR60XgW3nQNaFgPMPbStOQPNDfmGIcGTPg/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/ac730ad8-c749-4fa7-a2a4-53319b0f4406', past: '' }
+  },
+  {
+    name: 'כלכלת הרווחה - מושגי יסוד',
+    emoji: '💰', color: '#264653', examDate: '2026-07-12',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1i6ZqOZfJRWLqhKQZUA8yGKDsm_Qma42bOnB3IN5p_mw/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/742c0f6f-f56b-4ac3-8ac7-54cbe3041129', past: '' }
+  },
+  {
+    name: 'מבוא למדינת הרווחה ב׳',
+    emoji: '⚖️', color: '#a8dadc', examDate: '2026-07-14',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1I1UB0qKN4S1l6RRiRPzSf6Uri9Wkfz56nj8hrmUvTAQ/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/efd2abd7-0ecb-4c7b-a309-0a54d2b527ef', past: '' }
+  },
+  {
+    name: 'ההיבט הפרטני בעבודה סוציאלית',
+    emoji: '🤝', color: '#40916c', examDate: '2026-07-16',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1SjA2wRgro1L61N5wuWc86J_zkKXJNNW1eSgvqjYm5a8/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/3ab2af1a-f90f-41b7-bacb-0dba818afec2', past: '' }
+  },
+  {
+    name: 'התפתחות האדם במשפחה חלק ב׳',
+    emoji: '👨‍👩‍👧', color: '#e9c46a', examDate: '2026-07-19',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1R4Qg87Bi9ykkWaNYcoxMP3dXqTuEQD5nT4TxbGHebUk/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/d4d2de72-b091-45a8-82f3-49199e58149d', past: '' }
+  },
+  {
+    name: 'ההיבט הקהילתי בעבודה סוציאלית',
+    emoji: '🌍', color: '#2d6a4f', examDate: '2026-07-22',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1MBDu36ceY_G889tna71BhIDKtiqrsd4DwjbzXjmffl4/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/8adc68b6-b69a-42ed-9785-14b7cc6d1673', past: '' }
+  },
+  {
+    name: 'שיטות מחקר כמותיות',
+    emoji: '📊', color: '#e76f51', examDate: '2026-07-26',
+    topics: [],
+    links: { syllabus: '', summary: 'https://docs.google.com/document/d/1n5uxbu-I_leRhf0chbsp6AaW1w4Y7k7ui0d5f_aIJgA/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/eec7966f-c1fb-4784-9b3a-1d29e422c4a5', past: '' }
+  },
+  {
+    name: 'שיטות מחקר איכותניות',
+    emoji: '🔎', color: '#f4a261', examDate: '2026-07-30',
+    topics: [],
+    links: { syllabus: '', summary: '', notebook: 'https://notebooklm.google.com/notebook/449dc557-b36c-46f7-8a24-9c1a48472833', past: '' }
+  },
+
+];
+// ─────────────────────────────────────────────────────────────────────────────
+
+function formatDate(dateStr) {
+  if(!dateStr) return null;
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: 'numeric' });
+}
+
+function getDateColor(days) { return days <= 3 ? '#e05260' : days <= 7 ? '#f4a261' : '#2d6a4f'; }
+
+function hl(text, query) {
+  if(!query) return text;
+  return text.replace(new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'), '<mark class="highlight">$1</mark>');
+}
+
+function render() {
+  const grid = document.getElementById('coursesGrid');
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  grid.querySelectorAll('.course-card').forEach(el => el.remove());
+
+  let visibleCourses = 0;
+  let totalTopics = 0;
+  let totalLinks = 0;
+
+  COURSES.forEach((course, ci) => {
+    totalTopics += course.topics.length;
+    const l = course.links || {};
+    if(l.syllabus) totalLinks++;
+    if(l.summary)  totalLinks++;
+    if(l.notebook) totalLinks++;
+    if(l.past)     totalLinks++;
+
+    const matchCourse = course.name.toLowerCase().includes(query);
+    const matchTopics = course.topics.filter(t => t.toLowerCase().includes(query));
+    if(query && !matchCourse && matchTopics.length === 0) return;
+    visibleCourses++;
+
+    const daysLeft = course.examDate ? Math.ceil((new Date(course.examDate) - new Date()) / 86400000) : null;
+    const links = course.links || {};
+    const linksCount = [links.syllabus, links.summary, links.notebook, links.past].filter(Boolean).length;
+    const linkPct = Math.round(linksCount / 4 * 100);
+
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    card.style.animationDelay = `${visibleCourses * 0.04}s`;
+
+    const topicsToShow = query ? matchTopics : course.topics;
+
+    card.innerHTML = `
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${linkPct}%"></div>
+      </div>
+      <div class="course-header" onclick="toggleTopics(${ci})">
+        <div class="course-left">
+          <div class="course-icon" style="background:${course.color}22; color:${course.color}">${course.emoji}</div>
+          <div>
+            <div class="course-title">${hl(course.name, query)}</div>
+            <div class="course-meta">
+              ${course.topics.length > 0 ? course.topics.length + ' נושאים · ' : ''}
+              ${linksCount}/4 קישורים זמינים
+              ${daysLeft !== null && daysLeft >= 0 ? ' · <span style="color:'+getDateColor(daysLeft)+';font-weight:700">עוד '+daysLeft+' ימים</span>' : ''}
+            </div>
+          </div>
+        </div>
+        <span class="chevron" id="chev-${ci}">▾</span>
+      </div>
+      <div class="topics-wrap" id="topics-${ci}">
+        ${topicsToShow.length > 0 ? `
+          <div style="padding: 0 0 0.8rem;">
+            ${topicsToShow.map(t => `
+              <div class="topic-item">
+                <div class="topic-row">
+                  <span class="topic-name">${hl(t, query)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${course.examDate ? `
+          <div class="exam-date-row">
+            <span>📅 תאריך מבחן:</span>
+            <span class="exam-date-val">${formatDate(course.examDate)}</span>
+          </div>
+        ` : ''}
+        <div class="links-bar">
+          ${links.syllabus
+            ? `<a class="link-btn syllabus" href="${links.syllabus}" target="_blank" rel="noopener">📄 סילבוס</a>`
+            : `<span class="link-btn syllabus empty">📄 סילבוס</span>`}
+          ${links.summary
+            ? `<a class="link-btn summary" href="${links.summary}" target="_blank" rel="noopener">📝 סיכום מלא</a>`
+            : `<span class="link-btn summary empty">📝 סיכום מלא</span>`}
+          ${links.notebook
+            ? `<a class="link-btn notebook" href="${links.notebook}" target="_blank" rel="noopener">🤖 NotebookLM</a>`
+            : `<span class="link-btn notebook empty">🤖 NotebookLM</span>`}
+          ${links.past
+            ? `<a class="link-btn past" href="${links.past}" target="_blank" rel="noopener">📝 מבחני עבר</a>`
+            : `<span class="link-btn past empty">📝 מבחני עבר</span>`}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('emptyState').style.display = visibleCourses === 0 && !query ? 'block' : 'none';
+  document.getElementById('noResults').style.display = query && visibleCourses === 0 ? 'block' : 'none';
+
+  // Stats
+  const nextExam = COURSES.filter(c => c.examDate)
+    .map(c => ({ name: c.name, days: Math.ceil((new Date(c.examDate) - new Date()) / 86400000) }))
+    .filter(c => c.days >= 0)
+    .sort((a,b) => a.days - b.days)[0];
+
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-pill"><strong>${COURSES.length}</strong> קורסים</div>
+    ${totalTopics > 0 ? `<div class="stat-pill"><strong>${totalTopics}</strong> נושאים</div>` : ''}
+    <div class="stat-pill"><strong>${totalLinks}</strong> קישורים זמינים</div>
+    ${nextExam ? `<div class="stat-pill">⏰ הכי קרוב: <strong>${nextExam.name}</strong> — עוד ${nextExam.days} ימים</div>` : ''}
+  `;
+}
+
+function toggleTopics(ci) {
+  document.getElementById(`topics-${ci}`).classList.toggle('open');
+  document.getElementById(`chev-${ci}`).classList.toggle('open');
+}
+
+function handleSearch() { render(); }
+
+render();
+</script>
+</body>
+</html>
