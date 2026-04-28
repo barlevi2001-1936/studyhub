@@ -44,7 +44,6 @@
   /* TIMELINE */
   .timeline-section { background: var(--surface); border-bottom: 2px solid var(--border); padding: 1.4rem 3rem; overflow-x: auto; }
   .timeline-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
-  .timeline-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
   .timeline-track { position: relative; height: 70px; min-width: 600px; }
   .timeline-line { position: absolute; top: 20px; left: 0; right: 0; height: 3px; background: var(--border); border-radius: 2px; }
   .timeline-progress { position: absolute; top: 20px; right: 0; height: 3px; background: linear-gradient(270deg, var(--accent2), var(--accent)); border-radius: 2px; transition: width 0.5s; }
@@ -52,8 +51,6 @@
   .timeline-dot .dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--border); transition: transform 0.2s; }
   .timeline-dot:hover .dot { transform: scale(1.3); }
   .timeline-dot .dot-label { font-size: 0.62rem; font-weight: 700; margin-top: 6px; white-space: nowrap; text-align: center; color: var(--text); }
-  .timeline-dot .dot-date { font-size: 0.58rem; color: var(--muted); margin-top: 1px; }
-  @media (max-width: 600px) { .timeline-dot .dot-label { display: none; } }
   .timeline-dot .dot-date { font-size: 0.58rem; color: var(--muted); margin-top: 1px; }
   .timeline-dot .tl-tooltip { display: none; position: absolute; bottom: calc(100% + 10px); right: 50%; transform: translateX(50%); background: #1a1a1a; color: white; font-size: 0.75rem; padding: 0.35rem 0.7rem; border-radius: 8px; white-space: nowrap; pointer-events: none; font-family: 'Assistant', sans-serif; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
   .timeline-dot .tl-tooltip::after { content: ''; position: absolute; top: 100%; right: 50%; transform: translateX(50%); border: 5px solid transparent; border-top-color: #1a1a1a; }
@@ -69,7 +66,7 @@
   .stat-pill strong { color: var(--accent); font-weight: 700; }
 
   /* GRID */
-  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.3rem; }
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.3rem; align-items: start; }
   .course-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.35s both; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
   .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -172,6 +169,7 @@
     <input type="text" id="searchInput" placeholder="חפש קורס או נושא..." oninput="handleSearch()">
   </div>
   <div class="header-left">
+    <a href="https://drive.google.com/drive/folders/1FFW7uI3Pe8e4gGj0W9sfzYxwrfZC95o2?usp=sharing" target="_blank" rel="noopener" class="btn-calc" style="text-decoration:none;">🏦 בנק מבחנים</a>
     <button class="btn-calc" onclick="openCalc()">🎯 מחשבון ציונים</button>
   </div>
 </header>
@@ -224,13 +222,6 @@
       <div class="result-label">ציון סופי משוקלל</div>
       <div class="result-grade" id="calcResult">—</div>
       <div class="result-sub" id="calcSub">מלא את הציונים למעלה</div>
-    </div>
-
-    <div class="calc-target-row">
-      <label>כדי להגיע ל־</label>
-      <input type="number" id="targetGrade" min="0" max="100" placeholder="85" oninput="calcTarget()" style="width:64px;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:0.45rem 0.6rem;text-align:center;font-family:'Assistant',sans-serif;font-size:0.9rem;outline:none;">
-      <span style="font-size:0.85rem;color:var(--muted);">אני צריך במבחן המסכם:</span>
-      <span class="calc-target-result" id="targetResult"></span>
     </div>
 
     <button class="btn-close-calc" onclick="closeCalc()">סגור</button>
@@ -404,29 +395,14 @@ function buildTimeline() {
     dot.style.right = `${pct}%`;
     dot.style.left = 'auto';
     dot.style.transform = 'translateX(50%)';
-    const shortName = exam.name;
     dot.title = exam.name;
     dot.innerHTML = `
       <div class="tl-tooltip">${exam.name}</div>
       <div class="dot" style="background:${done ? '#ccc' : exam.color};${done ? '' : 'box-shadow:0 0 0 2px '+exam.color+'44'}"></div>
-      <div class="dot-label" style="color:${done ? 'var(--muted)' : 'var(--text)'}">${shortName}</div>
+      <div class="dot-label" style="color:${done ? 'var(--muted)' : 'var(--text)'}">${exam.name}</div>
       <div class="dot-date">${formatDate(exam.date)}</div>
     `;
     track.appendChild(dot);
-  });
-}
-
-// ── CARD COUNTDOWNS ───────────────────────────────────────────────────────────
-function updateCardCountdowns() {
-  COURSES.forEach((course, ci) => {
-    const el = document.getElementById(`cc-${ci}`);
-    if(!el || !course.examDate) return;
-    const ms = new Date(course.examDate + 'T09:00:00').getTime() - Date.now();
-    if(ms <= 0) { el.innerHTML = `<span class="cc-label">המבחן עבר</span>`; return; }
-    const days = Math.floor(ms / 86400000);
-    const str = formatCountdown(ms);
-    const color = getDateColor(days);
-    el.innerHTML = `<span class="cc-label">⏱ נשאר:</span> <span class="cc-time" style="color:${color}">${str}</span>`;
   });
 }
 
@@ -446,8 +422,8 @@ function render() {
 
     const days = course.examDate ? daysLeft(course.examDate) : null;
     const links = course.links || {};
-    const linksCount = [links.summary, links.notebook, links.past].filter(Boolean).length;
-    const linkPct = Math.round(linksCount / 3 * 100);
+    const linksCount = [links.summary, links.notebook].filter(Boolean).length;
+    const linkPct = Math.round(linksCount / 2 * 100);
 
     const card = document.createElement('div');
     card.className = 'course-card';
@@ -465,8 +441,7 @@ function render() {
           <div>
             <div class="course-title">${hl(course.name, query)}</div>
             <div class="course-meta">
-              ${linksCount}/3 קישורים זמינים
-              ${days !== null && days >= 0 ? ' · <span style="color:'+getDateColor(days)+';font-weight:700">עוד '+days+' ימים</span>' : ''}
+              ${days !== null && days >= 0 ? '<span style="color:'+getDateColor(days)+';font-weight:700">המבחן יתקיים בעוד '+days+' ימים</span>' : ''}
             </div>
           </div>
         </div>
@@ -490,8 +465,7 @@ function render() {
         ` : ''}
         <div class="links-bar">
           ${links.summary  ? `<a class="link-btn summary"  href="${links.summary}"  target="_blank" rel="noopener">📝 מחברת בחינה 2025</a>` : `<span class="link-btn summary empty">📝 מחברת בחינה 2025</span>`}
-          ${links.notebook ? `<a class="link-btn notebook" href="${links.notebook}" target="_blank" rel="noopener">🤖 NotebookLM</a>`       : `<span class="link-btn notebook empty">🤖 NotebookLM</span>`}
-          ${links.past     ? `<a class="link-btn past"     href="${links.past}"     target="_blank" rel="noopener">📝 מבחני עבר</a>`         : `<span class="link-btn past empty">📝 מבחני עבר</span>`}
+          ${links.notebook ? `<a class="link-btn notebook" href="${links.notebook}" target="_blank" rel="noopener">🎙️ פודקאסטים וסרטונים</a>` : `<span class="link-btn notebook empty">🎙️ פודקאסטים וסרטונים</span>`}
         </div>
       </div>
     `;
@@ -509,8 +483,6 @@ function render() {
     <div class="stat-pill"><strong>${COURSES.length}</strong> קורסים</div>
     ${nextExam ? `<div class="stat-pill">⏰ המבחן הכי קרוב: <strong>${nextExam.name}</strong> — עוד ${nextExam.days} ימים</div>` : ''}
   `;
-
-  updateCardCountdowns();
 }
 
 function toggleTopics(ci) {
@@ -574,7 +546,6 @@ function calcGrade() {
     statusEl.className = 'weight-status weight-bad';
     document.getElementById('calcResult').textContent = '—';
     document.getElementById('calcSub').textContent = 'תקן את האחוזים';
-    document.getElementById('targetResult').textContent = '';
     return;
   }
 
@@ -598,33 +569,6 @@ function calcGrade() {
   document.getElementById('calcResult').textContent = grade.toFixed(1);
   let sub = grade >= 90 ? 'מצוין! 🌟' : grade >= 80 ? 'טוב מאוד 👏' : grade >= 70 ? 'טוב 👍' : grade >= 60 ? 'עובר ✓' : 'לא עובר ✗';
   document.getElementById('calcSub').textContent = sub;
-  calcTarget();
-}
-
-function calcTarget() {
-  const target = parseFloat(document.getElementById('targetGrade').value);
-  const el = document.getElementById('targetResult');
-  if(isNaN(target)) { el.textContent = ''; return; }
-
-  const totalWeight = tasks.reduce((s,t) => s + (parseFloat(t.weight)||0), 0);
-  if(Math.round(totalWeight) !== 100) { el.textContent = ''; return; }
-
-  const finalTask = tasks.find(t => t.isFinal);
-  if(!finalTask) { el.textContent = ''; return; }
-
-  const finalWeight = (parseFloat(finalTask.weight) || 0) / 100;
-  let otherTotal = 0;
-  tasks.forEach(t => {
-    if(t.isFinal) return;
-    const g = parseFloat(t.grade);
-    const w = (parseFloat(t.weight) || 0) / 100;
-    if(!isNaN(g)) otherTotal += g * w;
-  });
-
-  const needed = (target - otherTotal) / finalWeight;
-  if(needed > 100) { el.textContent = 'לא ניתן 😔'; el.style.color = 'var(--danger)'; }
-  else if(needed <= 0) { el.textContent = 'כבר הגעת! 🎉'; el.style.color = 'var(--accent)'; }
-  else { el.textContent = Math.ceil(needed); el.style.color = 'var(--warm)'; }
 }
 
 function openCalc() {
