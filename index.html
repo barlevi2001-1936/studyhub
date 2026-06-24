@@ -102,6 +102,8 @@
   .link-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; font-family: 'Assistant', sans-serif; text-decoration: none; border: 1.5px solid; transition: opacity 0.15s, transform 0.15s; white-space: nowrap; cursor: pointer; }
   .link-btn:hover { opacity: 0.82; transform: translateY(-1px); }
   .link-btn.summary  { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .link-btn.summary2026 { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .link-btn.syllabus { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
   .link-btn.notebook { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
   .link-btn.past     { background: #fdf4ff; color: #7e22ce; border-color: #e9d5ff; }
   .link-btn.empty    { opacity: 0.35; cursor: default; pointer-events: none; }
@@ -169,6 +171,7 @@
     <input type="text" id="searchInput" placeholder="חפש קורס או נושא..." oninput="handleSearch()">
   </div>
   <div class="header-left">
+    <a href="https://moodle.huji.ac.il" target="_blank" rel="noopener" class="btn-calc" style="text-decoration:none;">📚 Moodle</a>
     <a href="https://drive.google.com/drive/folders/1FFW7uI3Pe8e4gGj0W9sfzYxwrfZC95o2?usp=sharing" target="_blank" rel="noopener" class="btn-calc" style="text-decoration:none;">🏦 בנק מבחנים</a>
     <button class="btn-calc" onclick="openCalc()">🎯 מחשבון ציונים</button>
   </div>
@@ -234,55 +237,55 @@ const COURSES = [
     name: 'תיאוריות אישיות: מושגי יסוד',
     emoji: '🧠', color: '#b5838d', examDate: '2026-07-05',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1CHx4E8bC01ZpT9M_xRpTDcNRHB4bhFyTB4BckxS0OXA/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/71907a65-579c-4773-91be-72177b2c7fc2', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1CHx4E8bC01ZpT9M_xRpTDcNRHB4bhFyTB4BckxS0OXA/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1DIjIb2jVxdL-W-JQe2MCaWivoTaGzGliC05I1vJR24M/edit?tab=t.0', syllabus: 'https://drive.google.com/file/d/1yTM4uSHS6yvrThWz1PpvohOfWp6iwv0K/view?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/71907a65-579c-4773-91be-72177b2c7fc2', past: '' }
   },
   {
     name: 'ארגון וניהול של שרותי רווחה',
     emoji: '🏛️', color: '#457b9d', examDate: '2026-07-08',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/15zOrMBzQwwR60XgW3nQNaFgPMPbStOQPNDfmGIcGTPg/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/ac730ad8-c749-4fa7-a2a4-53319b0f4406', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/15zOrMBzQwwR60XgW3nQNaFgPMPbStOQPNDfmGIcGTPg/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1za2qmuqLPhVnIQrVsEQC0T8ZdOyiDMCmpPc2TERD8Ew/edit?usp=drivesdk', syllabus: 'https://docs.google.com/document/d/1UnyoYY-lkhXdLjaB3syAj-R9Yr7gKter/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/ac730ad8-c749-4fa7-a2a4-53319b0f4406', past: '' }
   },
   {
     name: 'כלכלת הרווחה - מושגי יסוד',
     emoji: '💰', color: '#264653', examDate: '2026-07-12',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1i6ZqOZfJRWLqhKQZUA8yGKDsm_Qma42bOnB3IN5p_mw/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/742c0f6f-f56b-4ac3-8ac7-54cbe3041129', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1i6ZqOZfJRWLqhKQZUA8yGKDsm_Qma42bOnB3IN5p_mw/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1kwmj__Y7avTL3b8PoW9venF5-JKtkpvKMYpweaU9k_c/edit?usp=drivesdk', syllabus: 'https://drive.google.com/file/d/1Shb1mLDqQz0l-iNoUxc5AiubEjOZ6Wmy/view?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/742c0f6f-f56b-4ac3-8ac7-54cbe3041129', past: '' }
   },
   {
     name: 'מבוא למדינת הרווחה ב׳',
     emoji: '⚖️', color: '#a8dadc', examDate: '2026-07-14',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1I1UB0qKN4S1l6RRiRPzSf6Uri9Wkfz56nj8hrmUvTAQ/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/efd2abd7-0ecb-4c7b-a309-0a54d2b527ef', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1I1UB0qKN4S1l6RRiRPzSf6Uri9Wkfz56nj8hrmUvTAQ/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/10xWlD7Wauu-VGjU_CCVfSdiKgiMkMqDIWeuFBi2Ql3s/edit?usp=drivesdk', syllabus: 'https://docs.google.com/document/d/1V1byy_800kTqE4GQI3_OKPRF2g6jHEqi/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/efd2abd7-0ecb-4c7b-a309-0a54d2b527ef', past: '' }
   },
   {
     name: 'ההיבט הפרטני בעבודה סוציאלית',
     emoji: '🤝', color: '#40916c', examDate: '2026-07-16',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1SjA2wRgro1L61N5wuWc86J_zkKXJNNW1eSgvqjYm5a8/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/3ab2af1a-f90f-41b7-bacb-0dba818afec2', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1SjA2wRgro1L61N5wuWc86J_zkKXJNNW1eSgvqjYm5a8/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1A-fKaunyemc_b5Avtzzv5sihmwye_Pi7J-6koWuLM1Y/edit?usp=drivesdk', syllabus: 'https://drive.google.com/file/d/1P1Fps6QdOc_1Zmc8tTCM-csIdeK3Mao3/view?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/3ab2af1a-f90f-41b7-bacb-0dba818afec2', past: '' }
   },
   {
     name: 'התפתחות האדם במשפחה חלק ב׳',
     emoji: '👨‍👩‍👧', color: '#e9c46a', examDate: '2026-07-19',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1R4Qg87Bi9ykkWaNYcoxMP3dXqTuEQD5nT4TxbGHebUk/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/d4d2de72-b091-45a8-82f3-49199e58149d', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1R4Qg87Bi9ykkWaNYcoxMP3dXqTuEQD5nT4TxbGHebUk/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1aMc3Ji4_prEEwkZekbTHGlqq_fyWzW43ebN3xF5Hvq0/edit?usp=drivesdk', syllabus: 'https://docs.google.com/document/d/1BAgqaajM7xBJNzttZ33TcwvVpQDh1a-t/edit?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/d4d2de72-b091-45a8-82f3-49199e58149d', past: '' }
   },
   {
     name: 'ההיבט הקהילתי בעבודה סוציאלית',
     emoji: '🌍', color: '#2d6a4f', examDate: '2026-07-22',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1MBDu36ceY_G889tna71BhIDKtiqrsd4DwjbzXjmffl4/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/8adc68b6-b69a-42ed-9785-14b7cc6d1673', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1MBDu36ceY_G889tna71BhIDKtiqrsd4DwjbzXjmffl4/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1wBJ6bIq9KHX7OVwc_4oVkY623gvsSBxL8v2zs_gzJDs/edit?usp=drivesdk', syllabus: 'https://drive.google.com/file/d/1Z7hjwSrnBkXQS4DLCrMm6g9p3BWe8ye-/view?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/8adc68b6-b69a-42ed-9785-14b7cc6d1673', past: '' }
   },
   {
     name: 'שיטות מחקר כמותיות',
     emoji: '📊', color: '#e76f51', examDate: '2026-07-26',
     topics: [],
-    links: { summary: 'https://docs.google.com/document/d/1n5uxbu-I_leRhf0chbsp6AaW1w4Y7k7ui0d5f_aIJgA/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/eec7966f-c1fb-4784-9b3a-1d29e422c4a5', past: '' }
+    links: { summary: 'https://docs.google.com/document/d/1n5uxbu-I_leRhf0chbsp6AaW1w4Y7k7ui0d5f_aIJgA/edit?usp=drive_link', summary2026: 'https://docs.google.com/document/d/1xEcRgIMfqapa-xE3D67QtJjVqtkf3Ne95tvcc1wpBfw/edit?usp=drivesdk', syllabus: 'https://docs.google.com/document/d/1pZTGu2XrXdmMRoTvXxWMz_Gj4_-je_6p/edit?usp=drive_link', notebook: 'https://notebooklm.google.com/notebook/eec7966f-c1fb-4784-9b3a-1d29e422c4a5', past: '' }
   },
   {
     name: 'שיטות מחקר איכותניות',
     emoji: '🔎', color: '#f4a261', examDate: '2026-07-30',
     topics: [],
-    links: { summary: '', notebook: 'https://notebooklm.google.com/notebook/449dc557-b36c-46f7-8a24-9c1a48472833', past: '' }
+    links: { summary: '', summary2026: '', syllabus: 'https://drive.google.com/file/d/1RC_Qr12YRPmtXX1UL-1wJLdu-ySZN1z7/view?usp=sharing', notebook: 'https://notebooklm.google.com/notebook/449dc557-b36c-46f7-8a24-9c1a48472833', past: '' }
   },
 ];
 
@@ -422,8 +425,8 @@ function render() {
 
     const days = course.examDate ? daysLeft(course.examDate) : null;
     const links = course.links || {};
-    const linksCount = [links.summary, links.notebook].filter(Boolean).length;
-    const linkPct = Math.round(linksCount / 2 * 100);
+    const linksCount = [links.summary, links.summary2026, links.syllabus, links.notebook].filter(Boolean).length;
+    const linkPct = Math.round(linksCount / 4 * 100);
 
     const card = document.createElement('div');
     card.className = 'course-card';
@@ -464,8 +467,10 @@ function render() {
           </div>
         ` : ''}
         <div class="links-bar">
-          ${links.summary  ? `<a class="link-btn summary"  href="${links.summary}"  target="_blank" rel="noopener">📝 מחברת בחינה 2025</a>` : `<span class="link-btn summary empty">📝 מחברת בחינה 2025</span>`}
-          ${links.notebook ? `<a class="link-btn notebook" href="${links.notebook}" target="_blank" rel="noopener">🎙️ פודקאסטים וסרטונים</a>` : `<span class="link-btn notebook empty">🎙️ פודקאסטים וסרטונים</span>`}
+          ${links.syllabus   ? `<a class="link-btn syllabus"   href="${links.syllabus}"   target="_blank" rel="noopener">📄 סילבוס</a>`              : `<span class="link-btn syllabus empty">📄 סילבוס</span>`}
+          ${links.summary    ? `<a class="link-btn summary"    href="${links.summary}"    target="_blank" rel="noopener">📝 מחברת בחינה 2025</a>`    : `<span class="link-btn summary empty">📝 מחברת בחינה 2025</span>`}
+          ${links.summary2026? `<a class="link-btn summary2026" href="${links.summary2026}" target="_blank" rel="noopener">📝 מחברת בחינה 2026</a>`  : `<span class="link-btn summary2026 empty">📝 מחברת בחינה 2026</span>`}
+          ${links.notebook   ? `<a class="link-btn notebook"   href="${links.notebook}"   target="_blank" rel="noopener">🎙️ פודקאסטים וסרטונים</a>` : `<span class="link-btn notebook empty">🎙️ פודקאסטים וסרטונים</span>`}
         </div>
       </div>
     `;
