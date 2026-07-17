@@ -7,28 +7,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0efe9; --border: #e0ddd5;
-    --accent: #2d6a4f; --accent-light: #d8f3dc; --accent2: #52b788; --accent3: #b7e4c7;
-    --text: #1a1a1a; --muted: #888880; --danger: #e05260; --warm: #f4a261;
+    --bg: #0e0e0e; --surface: #1a1a1a; --surface2: #222222; --border: #333333;
+    --accent: #f5c518; --accent-light: #2a2200; --accent2: #f5c518; --accent3: #7a6200;
+    --text: #f0f0f0; --muted: #888888; --danger: #ff5a5a; --warm: #f5c518;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: 'Assistant', sans-serif; min-height: 100vh; direction: rtl; }
 
   /* HEADER */
-  header { padding: 1.4rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--border); position: sticky; top: 0; background: rgba(245,244,240,0.96); backdrop-filter: blur(12px); z-index: 100; }
+  header { padding: 1.4rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--border); position: sticky; top: 0; background: rgba(14,14,14,0.96); backdrop-filter: blur(12px); z-index: 100; }
   .logo { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
   .logo span { color: var(--warm); }
   .header-left { display: flex; align-items: center; gap: 1rem; }
   .search-wrap { flex: 1; max-width: 400px; margin: 0 1.5rem; position: relative; }
-  .search-wrap input { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.65rem 1rem 0.65rem 2.8rem; color: var(--text); font-family: 'Assistant', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; direction: rtl; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,106,79,0.12); }
+  .search-wrap input { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.65rem 1rem 0.65rem 2.8rem; color: var(--text); font-family: 'Assistant', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; direction: rtl; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,197,24,0.15); }
   .search-wrap input::placeholder { color: var(--muted); }
   .search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1rem; }
-  .btn-calc { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Assistant', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap; transition: background 0.15s, transform 0.15s; box-shadow: 0 2px 8px rgba(45,106,79,0.25); }
-  .btn-calc:hover { background: #235c42; transform: translateY(-1px); }
+  .btn-calc { background: var(--accent); color: #111; border: none; border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Assistant', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap; transition: background 0.15s, transform 0.15s; box-shadow: 0 2px 8px rgba(245,197,24,0.3); }
+  .btn-calc:hover { background: #ffd700; transform: translateY(-1px); }
 
   /* HERO */
-  .hero { background: linear-gradient(135deg, var(--accent) 0%, #40916c 100%); padding: 2.2rem 3rem; color: white; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .hero { background: linear-gradient(135deg, #1a1400 0%, #2a2200 100%); border-bottom: 2px solid var(--accent); padding: 2.2rem 3rem; color: white; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .hero-text h1 { font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 900; margin-bottom: 0.3rem; }
   .hero-text p { opacity: 0.85; font-size: 0.95rem; }
   .hero-right { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
@@ -42,7 +42,7 @@
   .countdown-sep { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
 
   /* TIMELINE */
-  .timeline-section { background: var(--surface); border-bottom: 2px solid var(--border); padding: 1.4rem 3rem; overflow-x: auto; }
+  .timeline-section { background: var(--surface); border-bottom: 2px solid var(--border); border-top: 1px solid var(--border); padding: 1.4rem 3rem; overflow-x: auto; }
   .timeline-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
   .timeline-track { position: relative; height: 70px; min-width: 600px; }
   .timeline-line { position: absolute; top: 20px; left: 0; right: 0; height: 3px; background: var(--border); border-radius: 2px; }
@@ -67,8 +67,10 @@
 
   /* GRID */
   .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.3rem; align-items: start; }
-  .course-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.35s both; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
+  .done-stamp { position: absolute; top: 50%; right: 50%; transform: translate(50%, -50%) rotate(-15deg); background: rgba(245,197,24,0.12); border: 3px solid var(--accent); border-radius: 8px; color: var(--accent); font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; padding: 0.3rem 0.8rem; pointer-events: none; letter-spacing: 0.1em; white-space: nowrap; }
+  .course-card { position: relative; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.35s both; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .course-card.done { opacity: 0.6; }
+  .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
   .progress-bar-wrap { height: 4px; background: var(--surface2); }
@@ -101,23 +103,23 @@
   .links-bar { display: flex; gap: 0.55rem; padding: 0.9rem 1.4rem; border-top: 1.5px solid var(--border); flex-wrap: wrap; background: var(--surface); }
   .link-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; font-family: 'Assistant', sans-serif; text-decoration: none; border: 1.5px solid; transition: opacity 0.15s, transform 0.15s; white-space: nowrap; cursor: pointer; }
   .link-btn:hover { opacity: 0.82; transform: translateY(-1px); }
-  .link-btn.summary  { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
-  .link-btn.summary2026 { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
-  .link-btn.syllabus { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-  .link-btn.notebook { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-  .link-btn.past     { background: #fdf4ff; color: #7e22ce; border-color: #e9d5ff; }
-  .link-btn.empty    { opacity: 0.35; cursor: default; pointer-events: none; }
+  .link-btn.summary  { background: #1a1a00; color: #f5c518; border-color: #3a3a00; }
+  .link-btn.summary2026 { background: #1a1a00; color: #ffd700; border-color: #3a3a00; }
+  .link-btn.syllabus { background: #1a0e00; color: #f5a623; border-color: #3a2000; }
+  .link-btn.notebook { background: #00111a; color: #5b9fff; border-color: #003055; }
+  .link-btn.past     { background: #1a001a; color: #d88aff; border-color: #3a003a; }
+  .link-btn.empty    { opacity: 0.2; cursor: default; pointer-events: none; }
 
   /* MISC */
-  .highlight { background: rgba(45,106,79,0.15); border-radius: 3px; padding: 0 2px; color: var(--accent); font-weight: 600; }
+  .highlight { background: rgba(245,197,24,0.25); border-radius: 3px; padding: 0 2px; color: var(--accent); font-weight: 600; }
   .empty-state { grid-column: 1/-1; text-align: center; padding: 5rem 2rem; color: var(--muted); }
   .empty-state .big { font-size: 3.5rem; margin-bottom: 1rem; }
   .no-results { display: none; grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--muted); }
 
   /* GRADE CALCULATOR MODAL */
-  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 200; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 200; }
   .modal-bg.show { display: flex; }
-  .calc-modal { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 2rem; width: 90%; max-width: 460px; animation: fadeUp 0.2s both; direction: rtl; box-shadow: 0 20px 60px rgba(0,0,0,0.15); max-height: 90vh; overflow-y: auto; }
+  .calc-modal { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 2rem; width: 90%; max-width: 460px; animation: fadeUp 0.2s both; direction: rtl; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto; }
   .calc-modal h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--accent); margin-bottom: 0.3rem; }
   .calc-modal .subtitle { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.5rem; }
   .calc-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; }
@@ -126,7 +128,7 @@
   .calc-row input[type="number"] { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px; padding: 0.45rem 0.7rem; width: 80px; text-align: center; font-family: 'Assistant', sans-serif; font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s; }
   .calc-row input[type="number"]:focus { border-color: var(--accent); }
   .calc-divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
-  .calc-result { background: var(--accent-light); border: 1.5px solid var(--accent3); border-radius: 14px; padding: 1.1rem 1.3rem; text-align: center; }
+  .calc-result { background: #1a1400; border: 1.5px solid var(--accent3); border-radius: 14px; padding: 1.1rem 1.3rem; text-align: center; }
   .calc-result .result-label { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.3rem; }
   .calc-result .result-grade { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 900; color: var(--accent); line-height: 1; }
   .calc-result .result-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
@@ -139,8 +141,8 @@
   .btn-add-task { background: none; border: 1.5px dashed var(--border); border-radius: 10px; padding: 0.55rem 1rem; font-family: 'Assistant', sans-serif; font-size: 0.88rem; color: var(--accent); cursor: pointer; font-weight: 600; transition: background 0.15s; width: 100%; margin-top: 0.3rem; }
   .btn-add-task:hover { background: var(--accent-light); }
   .weight-status { font-size: 0.82rem; font-weight: 700; text-align: center; margin-bottom: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 8px; }
-  .weight-ok  { background: var(--accent-light); color: var(--accent); }
-  .weight-bad { background: #fef9c3; color: #92400e; }
+  .weight-ok  { background: #1a1400; color: var(--accent); }
+  .weight-bad { background: #1a0e00; color: #f5a623; }
   .calc-row-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; width: 110px; flex-shrink: 0; }
   .calc-row input[type="number"] { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px; padding: 0.45rem 0.7rem; width: 72px; text-align: center; font-family: 'Assistant', sans-serif; font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s; }
   .calc-row input[type="number"]:focus { border-color: var(--accent); }
@@ -317,24 +319,23 @@ function formatCountdown(ms) {
 
 // ── HERO COUNTDOWN ────────────────────────────────────────────────────────────
 function updateHeroCountdown() {
-  const exams = COURSES.filter(c => c.examDate)
-    .map(c => new Date(c.examDate + 'T09:00:00').getTime())
-    .filter(ts => ts > Date.now())
-    .sort((a,b) => a - b);
+  const upcoming = COURSES.filter(c => c.examDate)
+    .map(c => ({ name: c.name, ts: new Date(c.examDate + 'T09:00:00').getTime() }))
+    .filter(c => c.ts > Date.now())
+    .sort((a,b) => a.ts - b.ts);
 
   const el = document.getElementById('heroCountdown');
-  if(!exams.length) { el.innerHTML = ''; return; }
+  if(!upcoming.length) { el.innerHTML = '<div class="next-name" style="color:var(--accent)">🎉 תקופת המבחנים הסתיימה!</div>'; return; }
 
-  const firstExam = exams[0];
-  const ms = firstExam - Date.now();
-  if(ms <= 0) { el.innerHTML = ''; return; }
+  const next = upcoming[0];
+  const ms = next.ts - Date.now();
   const totalSec = Math.floor(ms / 1000);
   const d = Math.floor(totalSec / 86400);
   const h = Math.floor((totalSec % 86400) / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
 
   el.innerHTML = `
-    <div class="next-name">תחילת תקופת מבחנים</div>
+    <div class="next-name">${next.name}</div>
     <div class="countdown-boxes">
       <div class="countdown-box">
         <span class="box-num">${String(d).padStart(2,'0')}</span>
@@ -428,13 +429,15 @@ function render() {
     const linksCount = [links.summary, links.summary2026, links.syllabus, links.notebook].filter(Boolean).length;
     const linkPct = Math.round(linksCount / 4 * 100);
 
+    const examPassed = course.examDate && new Date(course.examDate) < new Date();
     const card = document.createElement('div');
-    card.className = 'course-card';
+    card.className = `course-card${examPassed ? ' done' : ''}`;
     card.style.animationDelay = `${visibleCourses * 0.04}s`;
 
     const topicsToShow = query ? matchTopics : course.topics;
 
     card.innerHTML = `
+      ${examPassed ? '<div class="done-stamp">✓ בוצע</div>' : ''}
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" style="width:${linkPct}%"></div>
       </div>
@@ -592,5 +595,129 @@ setInterval(() => {
   updateHeroCountdown();
 }, 1000);
 </script>
+<!-- GPA CALCULATOR -->
+<section class="gpa-section">
+  <div class="gpa-inner">
+    <div class="gpa-header">
+      <span class="gpa-dot"></span>
+      <h2 class="gpa-title">מחשבון ממוצע משוקלל</h2>
+    </div>
+    <div class="gpa-table-wrap">
+      <table class="gpa-table">
+        <thead>
+          <tr>
+            <th style="text-align:right">קורס</th>
+            <th>ציון</th>
+            <th>נ"ז / משקל</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="gpaRows"></tbody>
+      </table>
+    </div>
+    <div class="gpa-actions">
+      <button class="gpa-btn-add" onclick="addGpaRow()">+ הוספת קורס</button>
+      <button class="gpa-btn-calc" onclick="calcGPA()">חישוב ממוצע</button>
+    </div>
+    <div class="gpa-result" id="gpaResult" style="display:none">
+      <span class="gpa-result-label">הממוצע המשוקלל שלך:</span>
+      <span class="gpa-result-val" id="gpaResultVal"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gpa-section { background: var(--surface); border-top: 2px solid var(--border); padding: 2.5rem 3rem; }
+  .gpa-inner { max-width: 900px; margin: 0 auto; }
+  .gpa-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.5rem; justify-content: flex-end; }
+  .gpa-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .gpa-title { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900; color: var(--accent); }
+  .gpa-table-wrap { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 1rem; }
+  .gpa-table { width: 100%; border-collapse: collapse; direction: rtl; }
+  .gpa-table th { padding: 0.75rem 1.2rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); background: #111; border-bottom: 1.5px solid var(--border); }
+  .gpa-table td { padding: 0.6rem 1.2rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .gpa-table tbody tr:last-child td { border-bottom: none; }
+  .gpa-table tbody tr:hover { background: #222; }
+  .gpa-course-name { font-size: 0.9rem; font-weight: 500; color: var(--text); text-align: right; min-width: 200px; }
+  .gpa-input { background: #111; border: 1.5px solid var(--border); border-radius: 8px; padding: 0.4rem 0.6rem; width: 72px; text-align: center; font-family: 'Assistant', sans-serif; font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s; }
+  .gpa-input:focus { border-color: var(--accent); }
+  .gpa-btn-remove { background: none; border: none; color: #444; cursor: pointer; font-size: 1.1rem; padding: 0.2rem 0.4rem; transition: color 0.15s; }
+  .gpa-btn-remove:hover { color: var(--danger); }
+  .gpa-actions { display: flex; gap: 0.8rem; justify-content: flex-end; margin-top: 0.5rem; }
+  .gpa-btn-add { background: none; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.6rem 1.2rem; font-family: 'Assistant', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--accent); cursor: pointer; transition: background 0.15s; }
+  .gpa-btn-add:hover { background: var(--accent-light); }
+  .gpa-btn-calc { background: var(--accent); color: #111; border: none; border-radius: 10px; padding: 0.6rem 1.4rem; font-family: 'Assistant', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+  .gpa-btn-calc:hover { background: #ffd700; }
+  .gpa-result { display: flex; align-items: center; gap: 1rem; justify-content: flex-end; margin-top: 1.2rem; background: #1a1400; border: 1.5px solid var(--accent); border-radius: 14px; padding: 1rem 1.5rem; }
+  .gpa-result-label { font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+  .gpa-result-val { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--accent); }
+  @media (max-width: 600px) { .gpa-section { padding: 1.5rem 1.2rem; } .gpa-course-name { min-width: 120px; font-size: 0.8rem; } }
+</style>
+
+<script>
+const SEMESTER_COURSES = [
+  { name: 'תיאוריות אישיות: מושגי יסוד', credits: 2 },
+  { name: 'ארגון וניהול של שרותי רווחה', credits: 2 },
+  { name: 'כלכלת הרווחה - מושגי יסוד', credits: 2 },
+  { name: 'מבוא למדינת הרווחה ב׳', credits: 2 },
+  { name: 'ההיבט הפרטני בעבודה סוציאלית', credits: 2 },
+  { name: 'התפתחות האדם במשפחה חלק ב׳', credits: 2 },
+  { name: 'ההיבט הקהילתי בעבודה סוציאלית', credits: 2 },
+  { name: 'שיטות מחקר כמותיות', credits: 2 },
+  { name: 'שיטות מחקר איכותניות', credits: 2 },
+  { name: 'חברה ומגדר', credits: 2 },
+  { name: 'כתיבה עיונית ומדעית', credits: 2 },
+  { name: 'מבוא לפסיכולוגיה', credits: 2 },
+  { name: 'התפתחות האדם במשפחה א׳', credits: 2 },
+  { name: 'מדינת רווחה א׳', credits: 2 },
+  { name: 'יסודות המשפט', credits: 2 },
+  { name: 'מבוא לעבודה סוציאלית', credits: 6 },
+];
+
+let gpaRows = SEMESTER_COURSES.map(c => ({ name: c.name, grade: '', credits: c.credits }));
+
+function renderGpaRows() {
+  const tbody = document.getElementById('gpaRows');
+  tbody.innerHTML = '';
+  gpaRows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="gpa-course-name">${row.name}</td>
+      <td><input class="gpa-input" type="number" min="0" max="100" placeholder="ציון" value="${row.grade}" oninput="gpaRows[${i}].grade=this.value"></td>
+      <td><input class="gpa-input" type="number" min="1" max="10" placeholder='נ"ז' value="${row.credits}" oninput="gpaRows[${i}].credits=parseFloat(this.value)||0"></td>
+      <td><button class="gpa-btn-remove" onclick="removeGpaRow(${i})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function addGpaRow() {
+  gpaRows.push({ name: 'קורס חדש', grade: '', credits: 2 });
+  renderGpaRows();
+}
+
+function removeGpaRow(i) {
+  gpaRows.splice(i, 1);
+  renderGpaRows();
+  document.getElementById('gpaResult').style.display = 'none';
+}
+
+function calcGPA() {
+  let totalPoints = 0, totalCredits = 0;
+  gpaRows.forEach(r => {
+    const g = parseFloat(r.grade);
+    const c = parseFloat(r.credits) || 0;
+    if(!isNaN(g) && c > 0) { totalPoints += g * c; totalCredits += c; }
+  });
+  const result = document.getElementById('gpaResult');
+  if(totalCredits === 0) { result.style.display = 'none'; return; }
+  const avg = (totalPoints / totalCredits).toFixed(2);
+  document.getElementById('gpaResultVal').textContent = avg;
+  result.style.display = 'flex';
+}
+
+renderGpaRows();
+</script>
+
 </body>
 </html>
